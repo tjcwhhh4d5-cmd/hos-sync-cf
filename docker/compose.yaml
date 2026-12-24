@@ -1,0 +1,19 @@
+services:
+  hos-sync:
+    image: dex2oat/hos-sync-server:latest
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data
+    environment:
+      HOS_SERVER_EDITION: public
+      HOS_STORAGE_MODE: local
+      HOS_ADMIN_PASSWORD: "" # 首次启动必填（≥8位随机密码）；登录 /admin 后可删掉此行
+      # PUID: 10001 # Unraid 可取消注释改为 99
+      # PGID: 10001 # Unraid 可取消注释改为 100
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"

@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "hos-sync-cf",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hos-sync-db",
+      "database_id": "03fc85f8-e8e8-4d98-abb1-abb9e4990e0b",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": {
+    "crons": ["17 3 * * *"]
+  },
+  "vars": {
+    "HOS_SYNC_MODE": "single",
+    "HOS_MAX_USER_QUOTA_MB": "64",
+    "HOS_MAX_DEVICES_PER_USER": "10",
+    "HOS_TOMBSTONE_RETENTION_DAYS": "90"
+  }
+  // Optional: uncomment only if you have enabled R2 on your Cloudflare account.
+  // Leaving this commented out lets you deploy on the free plan with zero payment method.
+  // "r2_buckets": [
+  //   {
+  //     "binding": "BLOBS",
+  //     "bucket_name": "hos-sync-blobs"
+  //   }
+  // ]
+}

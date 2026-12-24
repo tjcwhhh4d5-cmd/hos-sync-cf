@@ -1,0 +1,29 @@
+{
+  "name": "hos-sync-cf",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "wrangler deploy --dry-run --outdir .wrangler/dry-run",
+    "test": "node --test test/*.test.js",
+    "audit": "node scripts/check-public.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.36.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "DB": {
+        "description": "D1 database storing zero-knowledge encrypted sync records, device tokens, and server settings."
+      },
+      "HOS_ADMIN_PASSWORD": {
+        "description": "Initial password for the /admin console (at least 8 characters, use a random long password)."
+      }
+    }
+  }
+}
